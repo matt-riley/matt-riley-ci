@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.3.1](https://github.com/matt-riley/matt-riley-ci/compare/v4.3.0...v4.3.1) (2026-12-23)
+
+
+### Miscellaneous Chores
+
+* request the 4.3.1 release ([#148](https://github.com/matt-riley/matt-riley-ci/issues/148)) ([be455ee](https://github.com/matt-riley/matt-riley-ci/commit/be455ee317d582cb949f6a9be773b0eb1844d778))
+
 ## [4.3.0](https://github.com/matt-riley/matt-riley-ci/compare/v4.2.0...v4.3.0) (2026-11-25)
 
 
