@@ -113,6 +113,8 @@ Configure a Tailscale federated identity with the exact repository/workflow and 
 
 Pin callers to a reviewed full commit SHA for reproducible runs. A floating major tag accepts compatible fixes; major contract changes get a new major version. This branch does not rewrite existing major tags. Tool/action updates use Renovate, pinned defaults and the same contract suite. Consumer overrides intentionally transfer version compatibility responsibility to the caller.
 
+Dependency-only `chore` commits do not open a release PR on their own. To publish them as a patch release, merge a commit whose body contains a `Release-As: x.y.z` footer, which makes release-please open the release PR for that version.
+
 Only the latest major receives routine maintenance; older versions remain usable but receive no guaranteed backports. A breaking input/default/security behavior change requires a migration note and major release. New workflow adapters need a complete caller, a clean consumer fixture and executable negative cases before inclusion. CODEOWNERS assigns ownership to @matt-riley. Report security issues privately to the maintainer; no response SLA is promised for this personal library.
 
 ## Validate locally and publish releases
