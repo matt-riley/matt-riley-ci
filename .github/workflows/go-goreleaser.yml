@@ -48,7 +48,7 @@ name: Go GoReleaser
         default: false
         type: boolean
       tap-app-id:
-        description: Optional GitHub App ID for the tap; paired with private-key
+        description: Optional GitHub App client ID or numeric App ID for the tap, paired with private-key
         type: string
         required: false
         default: ''
@@ -172,7 +172,7 @@ jobs:
       id: app-token
       uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
       with:
-        app-id: ${{ inputs.tap-app-id }}
+        client-id: ${{ inputs.tap-app-id }}
         private-key: ${{ secrets.private-key }}
         owner: ${{ inputs.tap-owner }}
         repositories: ${{ inputs.tap-repo }}

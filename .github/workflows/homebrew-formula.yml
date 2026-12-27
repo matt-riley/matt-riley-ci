@@ -82,7 +82,7 @@ name: Homebrew Formula
         required: false
         default: --version
       tap-app-id:
-        description: Optional GitHub App ID for the tap; paired with private-key and preferred over homebrew-tap-token
+        description: Optional GitHub App client ID or numeric App ID for the tap, paired with private-key and preferred over homebrew-tap-token
         type: string
         required: false
         default: ''
@@ -125,7 +125,7 @@ jobs:
         case "$GITHUB_EVENT_NAME" in
           push|release|workflow_dispatch)
             if [ "$GITHUB_REF" = "refs/tags/$TAG" ] &&
-               printf '%s' "$TAG" | grep -Eq '^v?[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+               [[ "$TAG" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
               trusted=true
             fi
             ;;
@@ -153,7 +153,7 @@ jobs:
       id: app-token
       uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
       with:
-        app-id: ${{ inputs.tap-app-id }}
+        client-id: ${{ inputs.tap-app-id }}
         private-key: ${{ secrets.private-key }}
         owner: ${{ steps.tap.outputs.owner }}
         repositories: ${{ steps.tap.outputs.name }}
