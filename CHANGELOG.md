@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.3.2](https://github.com/matt-riley/matt-riley-ci/compare/v4.3.1...v4.3.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **homebrew:** use client-id when minting tap tokens ([#151](https://github.com/matt-riley/matt-riley-ci/issues/151)) ([92921e3](https://github.com/matt-riley/matt-riley-ci/commit/92921e3e3c0e3abe527ad5df39b8ddbabf1a3fe4))
+
 ## [4.3.1](https://github.com/matt-riley/matt-riley-ci/compare/v4.3.0...v4.3.1) (2026-12-23)
 
 
