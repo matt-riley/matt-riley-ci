@@ -830,6 +830,13 @@ else: sys.exit('unexpected request')
             self.assertFalse((self.root / 'tool.rb').exists())
             self.assertFalse((self.root / 'homebrew-assets').exists())
 
+    def test_homebrew_token_uses_client_id_without_changing_the_caller_input(self):
+        for name in ('homebrew-formula.yml', 'go-goreleaser.yml'):
+            with self.subTest(workflow=name):
+                inputs = step(name, 'app-token')['with']
+                self.assertNotIn('app-id', inputs)
+                self.assertEqual('${{ inputs.tap-app-id }}', inputs['client-id'])
+
     def test_homebrew_prefers_an_app_token_and_falls_back_to_a_pat(self):
         def outputs():
             return dict(line.split('=', 1) for line in (self.root / 'outputs').read_text().splitlines())
@@ -913,6 +920,7 @@ else: sys.exit('unexpected request')
             dict(GITHUB_EVENT_NAME='pull_request', GITHUB_REF='refs/tags/v1.2.3', TAG='v1.2.3'),
             dict(GITHUB_EVENT_NAME='push', GITHUB_REF='refs/tags/v1.2.3', TAG='v9.9.9'),
             dict(GITHUB_EVENT_NAME='push', GITHUB_REF='refs/tags/v1.2.3', TAG='not-a-version'),
+            dict(GITHUB_EVENT_NAME='push', GITHUB_REF='refs/tags/v1.2.3\nother', TAG='v1.2.3\nother'),
         ]
         for env in rejected:
             with self.subTest(env=env):

@@ -212,7 +212,7 @@ Go GoReleaser.
 | tap-owner | string | False | matt-riley | Owner of the Homebrew tap repository |
 | tap-repo | string | False | homebrew-tools | Homebrew tap repository; Homebrew publish is skipped when no tap token is available |
 | tap-fail-if-missing-token | boolean | False | False | Fail the release instead of skipping the Homebrew publish when no tap token is available |
-| tap-app-id | string | False |  | Optional GitHub App ID for the tap; paired with private-key |
+| tap-app-id | string | False |  | Optional GitHub App client ID or numeric App ID for the tap, paired with private-key |
 | environment | string | False | release | Protected release environment |
 | snapshot | boolean | False | False | Validate/build a snapshot without publishing |
 | cache | boolean | False | True | Restore dependency/build/tool caches; disable for private dependencies |
@@ -310,7 +310,7 @@ Homebrew Formula.
 | timeout-minutes | number | False | 15 | Job timeout in minutes |
 | fail-if-missing-token | boolean | False | True | Fail instead of warning when homebrew-tap-token is not set |
 | test-args | string | False | --version | Shell-style argument list used by the formula test (data, no shell execution) |
-| tap-app-id | string | False |  | Optional GitHub App ID for the tap; paired with private-key and preferred over homebrew-tap-token |
+| tap-app-id | string | False |  | Optional GitHub App client ID or numeric App ID for the tap, paired with private-key and preferred over homebrew-tap-token |
 | environment | string | False |  | Optional protected environment |
 
 ### Secrets
